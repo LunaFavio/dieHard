@@ -185,3 +185,54 @@ Acciones = [llenarChico]
 
 Este predicado solo requiere ser inversible para el tercer argumento.
 */
+
+accion(llenarChico).
+accion(llenarGrande).
+accion(vaciarChico).
+accion(vaciarGrande).
+accion(ponerChicoEnGrande).
+accion(ponerGrandeEnChico).	
+
+% a - Modelo
+/*
+bidones(LitrosEnGrande, LitrosEnChico)
+bidones(0,0)
+bidones(5,0) luego de llenar grande
+*/
+% b - Paso a Paso
+% accion(AccionARealizar, EstadoAnteriorDeBidones, EstadoPosteriorDeBidones)
+accion(llenarChico, bidones(Grande, Chico), bidones(Grande, 3)):- Chico < 3.
+accion(llenarGrande, bidones(Grande, Chico), bidones(5, Chico)):- Grande < 5.
+accion(vaciarChico, bidones(Grande, Chico), bidones(Grande, 0)):- Chico > 0.
+accion(vaciarGrande, bidones(Grande, Chico), bidones(0, Chico)):- Grande > 0.
+
+accion(ponerChicoEnGrande, bidones(Grande, Chico), bidones(TotalGrande, TotalChico)):-
+    Grande < 5, Chico > 0, 
+    Total is Grande + Chico,
+    TotalGrande is min(5, Total),
+    TotalChico is Total - TotalGrande.
+
+accion(ponerGrandeEnChico, bidones(Grande, Chico), bidones(TotalGrande, TotalChico)):-
+    Chico < 3, Grande > 0, 
+    Total is Grande + Chico,
+    TotalChico is min(3, Total),
+    TotalGrande is Total - TotalChico.
+
+% c - Objetivo!
+cumpleObjetivo(bidones(Objetivo, _), Objetivo).
+cumpleObjetivo(bidones(_, Objetivo), Objetivo).
+
+% d - Resolver Bidones!
+resolverBidones(Objetivo, Limite, Acciones):-
+    resolverBidones(Objetivo, Limite, Acciones, bidones(0,0)).
+
+resolverBidones(Objetivo, _, [], Estado):-
+    cumpleObjetivo(Estado, Objetivo).
+
+resolverBidones(Objetivo, Limite, [Accion | OtrasAcciones], EstadoAnterior):-
+    not(cumpleObjetivo(EstadoAnterior, Objetivo)),
+    Limite > 0,
+    % podría no estar: accion(Accion),
+    accion(Accion, EstadoAnterior, EstadoPosterior),
+    NuevoLimite is Limite - 1,
+    resolverBidones(Objetivo, NuevoLimite, OtrasAcciones, EstadoPosterior).
