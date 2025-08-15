@@ -141,3 +141,47 @@ condiciones(Barrio):-
     amenaza(Barrio,Tiempo),
     Tiempo >= 3.
 
+/*
+Ahora están en pleno Manhattan con una bomba en sus manos, la cual McClane activó sin querer, y un problema lógico que sirve para desactivarla. 
+Sólo tiene el tiempo de medio parcial para resolverlo. El problema consiste en responder la siguiente pregunta: ¿Cómo obtener exactamente 
+4 litros de agua con un bidón de 5 litros y otro de 3 litros?
+
+Existen distintas acciones a realizar con cada bidón y las representamos con hechos de la siguiente manera:
+accion(llenarChico).
+accion(llenarGrande).
+accion(vaciarChico).
+accion(vaciarGrande).
+accion(ponerChicoEnGrande).
+accion(ponerGrandeEnChico).	
+
+Para resolver esto, tener en cuenta:
+
+a) Plantear un modelo el cual me permita manejar el estado de ambos bidones. El estado es la cantidad de litros de agua que tiene.
+b) Realizar un predicado que relacione una acción (o paso) con un estado de bidones anterior y un estado de bidones posterior a realizar dicha acción: 
+  i)Ejemplo 1: si tengo los bidones vacíos y la acción que debo realizar es “llenar el bidón chico”, lo que debe pasar es que el estado del bidón 
+  chico debe “cambiar”, mientras que el grande queda igual. Por otro lado, teniendo en cuenta el enunciado, no sería posible realizar esa misma acción 
+  si el bidón chico ya esta lleno
+
+  ii) Si tengo el grande lleno (5 litros) y el chico vacío y la acción es de “pasar del grande al chico”, entonces el chico queda lleno (3 litros), 
+  y el grande queda con el resto del agua que no cupo en el chico (2 litros).
+
+  PRO-TIP: Existen operadores min y max. Por ejemplo: N is min(4, 5)
+  Este predicado solo requiere ser inversible para el estado posterior.
+
+c) Pensar un predicado que relacione un estado de bidones, con una cantidad de litros como objetivo. 
+Dicho predicado debe ser verdadero cuando se alcanza cierto objetivo (el objetivo debe ser genérico, no necesariamente es 4 litros). 
+Este predicado no requiere ser inversible.
+
+d)Implementar el predicado resolverBidones/3 que resuelva el problema, teniendo en cuenta que siempre se comienza con ambos bidones vacíos. Ejemplo:
+
+?- resolverBidones(4, 9, Acciones).
+Acciones = [llenarChico, ponerChicoEnGrande, llenarChico, ponerChicoEnGrande, vaciarGrande, ponerChicoEnGrande, llenarChico, ponerChicoEnGrande]
+
+En el ejemplo, 4 es la cantidad de litros a obtener en cualquiera de los 2 bidones, y 9 es un límite máximo de acciones a realizar (hay 8 en nuestra lista de ejemplo).
+Otro ejemplo válido:
+
+?- resolverBidones(3, 1, Acciones)
+Acciones = [llenarChico]
+
+Este predicado solo requiere ser inversible para el tercer argumento.
+*/
